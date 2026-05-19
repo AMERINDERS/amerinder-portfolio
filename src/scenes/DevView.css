@@ -1,0 +1,590 @@
+:root {
+  --bg:          #0c0a10;
+  --bg-2:        #100e15;
+  --bg-3:        #15131a;
+  --ink:         #ede8e3;
+  --ink-2:       rgba(237,232,227,0.7);
+  --ink-3:       rgba(237,232,227,0.45);
+  --ink-4:       rgba(237,232,227,0.25);
+  --line:        rgba(237,232,227,0.08);
+  --line-2:      rgba(237,232,227,0.14);
+  --amber:       #f8c878;
+  --amber-soft:  rgba(248,200,120,0.12);
+  --amber-line:  rgba(248,200,120,0.32);
+  --green:       #78c878;
+  --rose:        #f06292;
+  --blue:        #8ec5ff;
+}
+
+.dv-wrap {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 120px;
+  scrollbar-width: none;
+}
+.dv-wrap::-webkit-scrollbar { display: none; }
+
+.dv-wrap a { color: inherit; text-decoration: none; }
+
+/* ── top bar ─────────────────────────────────────────────── */
+.dv-topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 36px;
+  background: rgba(12,10,16,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+}
+.dv-topbar .brand { letter-spacing: 0.22em; }
+.dv-topbar .brand .cur {
+  display: inline-block; width: 7px; height: 12px;
+  background: var(--amber); margin-left: 6px;
+  vertical-align: -1px;
+  animation: dv-bl 1.1s steps(2) infinite;
+}
+@keyframes dv-bl { 50% { opacity: 0; } }
+.dv-topbar nav { display: flex; gap: 22px; color: var(--ink-3); }
+.dv-topbar nav a:hover { color: var(--amber); }
+.dv-topbar .open {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid rgba(120,200,120,0.32);
+  background: rgba(120,200,120,0.06);
+  color: var(--green);
+  border-radius: 999px;
+  font-size: 11px; letter-spacing: 0.1em;
+}
+.dv-topbar .open .d {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: dv-pulse 1.8s ease-in-out infinite;
+}
+@keyframes dv-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ── page shell ────────────────────────────────────────── */
+.dv-page { max-width: 1180px; margin: 0 auto; padding: 56px 36px 0; }
+
+/* ── section headers ───────────────────────────────────── */
+.dv-sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 92px 0 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.dv-sec-head .path {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px; color: var(--ink);
+}
+.dv-sec-head .path .dim { color: var(--ink-3); }
+.dv-sec-head .path .amber { color: var(--amber); }
+.dv-sec-head .meta {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.18em; color: var(--ink-3);
+}
+
+/* ── hero ──────────────────────────────────────────────── */
+.dv-hero { padding-top: 60px; }
+.dv-hero .crumb {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; letter-spacing: 0.22em; color: var(--ink-3);
+}
+.dv-hero h1 {
+  margin-top: 16px;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: clamp(48px, 8.5vw, 116px);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+.dv-hero h1 em { font-style: italic; color: var(--amber); }
+.dv-hero p.lede {
+  max-width: 620px; margin-top: 36px;
+  font-size: 17px; line-height: 1.55;
+  color: var(--ink-2); text-wrap: pretty;
+}
+.dv-hero .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.dv-badge {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.06em;
+  padding: 5px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  color: var(--ink-2);
+  background: rgba(255,255,255,0.015);
+}
+.dv-badge b { color: var(--amber); font-weight: 500; margin-right: 6px; }
+.dv-badge.solid {
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+  color: var(--amber);
+}
+
+/* ── readme ────────────────────────────────────────────── */
+.dv-readme {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 56px; align-items: start;
+}
+.dv-readme .body p {
+  font-size: 16px; line-height: 1.68;
+  color: var(--ink-2); margin-bottom: 18px; text-wrap: pretty;
+}
+.dv-readme .body p b { color: var(--ink); font-weight: 500; }
+.dv-readme .body p em {
+  color: var(--amber); font-style: italic;
+  font-family: 'Instrument Serif', serif; font-size: 1.08em;
+}
+.dv-readme .body h3 {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; letter-spacing: 0.22em;
+  color: var(--ink-3); margin: 32px 0 14px;
+}
+.dv-readme .body ul { list-style: none; }
+.dv-readme .body li {
+  font-size: 15px; color: var(--ink-2);
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  display: flex; gap: 14px; align-items: baseline;
+}
+.dv-readme .body li::before {
+  content: "▸"; color: var(--amber);
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+}
+.dv-readme .body li b {
+  color: var(--ink); font-weight: 500; min-width: 80px;
+}
+.dv-readme aside {
+  padding: 22px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  position: sticky; top: 96px;
+}
+.dv-readme aside .ahead {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px; letter-spacing: 0.22em;
+  color: var(--ink-3); margin-bottom: 14px;
+}
+.dv-readme aside .stat {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 10px 0;
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.dv-readme aside .stat:first-of-type { border-top: none; }
+.dv-readme aside .stat .k { color: var(--ink-3); }
+.dv-readme aside .stat .v { color: var(--ink); }
+.dv-readme aside .stat .v.amber { color: var(--amber); }
+.dv-readme aside .graph {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  gap: 3px; margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.dv-readme aside .glabel {
+  font-family: 'Geist Mono', monospace;
+  font-size: 9.5px; color: var(--ink-3);
+  margin-top: 10px; letter-spacing: 0.12em;
+  display: flex; justify-content: space-between;
+}
+
+/* ── stack ─────────────────────────────────────────────── */
+.dv-stack-grp {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 36px; padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dv-stack-grp:last-child { border-bottom: none; }
+.dv-stack-grp .ghead {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px; letter-spacing: 0.22em;
+  color: var(--ink-3); padding-top: 4px;
+}
+.dv-stack-grp .ghead small {
+  display: block;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 18px;
+  color: var(--ink); letter-spacing: 0;
+  margin-top: 6px; text-transform: none;
+}
+.dv-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+.dv-tile {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color .18s, transform .18s, background .18s;
+  cursor: default;
+}
+.dv-tile:hover {
+  border-color: var(--amber-line);
+  background: rgba(248,200,120,0.04);
+  transform: translateY(-1px);
+}
+.dv-tile .glyph {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px; font-weight: 600; letter-spacing: 0;
+  border-radius: 5px; flex-shrink: 0;
+}
+.dv-tile .name {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px; color: var(--ink); line-height: 1.2;
+}
+.dv-tile .name small {
+  display: block; color: var(--ink-3);
+  font-size: 10px; margin-top: 2px; letter-spacing: 0.04em;
+}
+.g-a { background: oklch(0.32 0.06 70);  color: oklch(0.92 0.10 75);  }
+.g-b { background: oklch(0.30 0.05 45);  color: oklch(0.90 0.10 50);  }
+.g-c { background: oklch(0.30 0.04 95);  color: oklch(0.91 0.09 100); }
+.g-d { background: oklch(0.28 0.04 25);  color: oklch(0.88 0.10 30);  }
+.g-e { background: oklch(0.30 0.05 145); color: oklch(0.91 0.08 150); }
+.g-f { background: oklch(0.30 0.04 230); color: oklch(0.90 0.08 235); }
+.g-g { background: oklch(0.30 0.05 295); color: oklch(0.91 0.08 300); }
+.g-h { background: oklch(0.30 0.04 175); color: oklch(0.91 0.08 180); }
+
+/* ── repo grid ─────────────────────────────────────────── */
+.dv-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.dv-repo {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px 18px;
+  transition: border-color .18s, transform .18s;
+  cursor: default; overflow: hidden;
+  min-width: 0;
+}
+.dv-repo:hover { border-color: var(--amber-line); transform: translateY(-1px); }
+.dv-repo.featured {
+  grid-column: span 2; padding: 0;
+  display: grid; grid-template-columns: 1.2fr 1fr;
+}
+.dv-repo.featured .ftshot {
+  position: relative; background: #0a080d;
+  border-right: 1px solid var(--line);
+  min-height: 240px; overflow: hidden;
+}
+.dv-repo.featured .ftshot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dv-repo.featured .ftshot .ph {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.22em; color: var(--ink-3);
+}
+.dv-repo.featured .ftshot .ph .big {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 48px;
+  color: var(--amber); letter-spacing: 0; line-height: 1;
+}
+.dv-repo.featured .ftbody { padding: 24px 26px 22px; display: flex; flex-direction: column; }
+.dv-repo .pin {
+  position: absolute; top: 16px; left: 18px; z-index: 2;
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  letter-spacing: 0.22em; padding: 4px 10px;
+  background: var(--amber); color: #0c0a10;
+  border-radius: 3px; font-weight: 600;
+}
+.dv-repo .rtop {
+  display: flex; align-items: center; gap: 8px 12px; margin-bottom: 8px;
+  flex-wrap: wrap; min-width: 0;
+}
+.dv-repo .rtop .ico {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px; color: var(--ink-3); flex-shrink: 0;
+}
+.dv-repo .rtop .nm {
+  font-family: 'Geist Mono', monospace; font-size: 14px;
+  color: var(--ink); flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dv-repo.featured .rtop .nm { font-size: 16px; }
+.dv-repo .rtop .nm .owner { color: var(--amber); }
+.dv-repo .rtop .nm .slash { color: var(--ink-4); margin: 0 1px; }
+.dv-repo .rtop .author {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: 'Geist Mono', monospace; font-size: 9.5px;
+  letter-spacing: 0.14em; padding: 3px 8px 3px 6px;
+  border-radius: 999px; background: var(--amber-soft);
+  color: var(--amber); border: 1px solid var(--amber-line); flex-shrink: 0;
+}
+.dv-repo .rtop .author .d {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--amber); box-shadow: 0 0 4px var(--amber);
+}
+.dv-repo .tagline {
+  font-family: 'Instrument Serif', serif; font-style: italic;
+  font-size: clamp(16px, 3vw, 20px); line-height: 1.25;
+  color: var(--ink); margin: 6px 0 12px;
+  text-wrap: pretty; overflow-wrap: break-word;
+}
+.dv-repo.featured .tagline { font-size: clamp(20px, 3.5vw, 28px); }
+.dv-repo .desc {
+  font-size: 13.5px; line-height: 1.55;
+  color: var(--ink-2); margin-bottom: 14px;
+  text-wrap: pretty; overflow-wrap: break-word;
+}
+.dv-repo .desc code {
+  font-family: 'Geist Mono', monospace; font-size: 11.5px;
+  color: var(--amber); background: var(--amber-soft);
+  padding: 1px 5px; border-radius: 3px;
+}
+.dv-repo .meta-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
+  font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--ink-3);
+}
+.dv-repo .meta-row .lang { display: inline-flex; align-items: center; gap: 6px; }
+.dv-repo .meta-row .lang .ld {
+  width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.dv-repo .meta-row .star { display: inline-flex; align-items: center; gap: 5px; }
+.dv-repo .meta-row .star::before { content: "★"; color: var(--amber); }
+.dv-repo .meta-row .when { color: var(--ink-4); }
+.dv-repo .meta-row .spacer { flex: 1; }
+.dv-repo .links { display: flex; gap: 12px; margin-top: 12px; }
+.dv-repo .lk {
+  flex: 1; display: inline-flex; align-items: center;
+  justify-content: space-between; padding: 8px 12px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  letter-spacing: 0.06em; border: 1px solid var(--line-2);
+  border-radius: 5px; color: var(--ink-2);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.dv-repo .lk:hover { border-color: var(--amber-line); color: var(--amber); background: rgba(248,200,120,0.04); }
+.dv-repo .lk.primary {
+  background: rgba(248,200,120,0.07);
+  border-color: var(--amber-line); color: var(--amber);
+}
+.dv-repo .lk.primary:hover { background: rgba(248,200,120,0.13); }
+.dv-repo .lk .arr { margin-left: 8px; }
+
+/* ── git log ───────────────────────────────────────────── */
+.dv-log {
+  margin-top: 8px; padding-left: 14px; position: relative;
+}
+.dv-log::before {
+  content: "";
+  position: absolute; left: 6px; top: 14px; bottom: 14px; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line-2) 30px, var(--line-2) calc(100% - 30px), transparent);
+}
+.dv-commit {
+  position: relative; padding: 18px 0 18px 36px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.dv-commit:last-child { border-bottom: none; }
+.dv-commit:hover { background: rgba(255,255,255,0.012); }
+.dv-commit::before {
+  content: "";
+  position: absolute; left: -1px; top: 26px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 0 4px rgba(248,200,120,0.08);
+}
+.dv-commit.muted::before { border-color: var(--ink-4); box-shadow: none; }
+.dv-commit .top {
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  font-family: 'Geist Mono', monospace; font-size: 11.5px;
+}
+.dv-commit .hash { color: var(--amber); }
+.dv-commit .when { color: var(--ink-3); }
+.dv-commit .files { color: var(--ink-4); margin-left: auto; font-size: 10.5px; letter-spacing: 0.06em; }
+.dv-commit .msg {
+  margin-top: 8px;
+  font-family: 'Instrument Serif', serif; font-style: italic;
+  font-size: 24px; line-height: 1.2; color: var(--ink);
+}
+.dv-commit .msg b {
+  font-style: normal; font-family: 'Geist Mono', monospace;
+  font-size: 0.6em; padding: 2px 8px;
+  background: var(--amber-soft); color: var(--amber);
+  border-radius: 3px; vertical-align: middle;
+  margin-right: 8px; letter-spacing: 0.06em;
+}
+.dv-commit .body {
+  margin-top: 10px; font-size: 14px; line-height: 1.6;
+  color: var(--ink-2); max-width: 720px; text-wrap: pretty;
+}
+.dv-commit .body code {
+  font-family: 'Geist Mono', monospace; font-size: 12px;
+  color: var(--amber); background: var(--amber-soft);
+  padding: 1px 6px; border-radius: 3px;
+}
+.dv-commit .tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.dv-commit .ctag {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line-2);
+  border-radius: 3px; color: var(--ink-2);
+}
+
+/* ── contact ───────────────────────────────────────────── */
+.dv-contact {
+  margin-top: 12px; padding: 32px 36px;
+  background: var(--bg-2);
+  border: 1px solid var(--line); border-radius: 8px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 56px; align-items: start;
+}
+.dv-contact .left {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px; line-height: 1.8;
+}
+.dv-contact .left .c { color: var(--ink-3); }
+.dv-contact .left .p { color: var(--amber); }
+.dv-contact .left .cmd { color: var(--ink); }
+.dv-contact .left .out { color: var(--ink-2); }
+.dv-contact .left .cur {
+  display: inline-block; width: 8px; height: 14px;
+  background: var(--amber); vertical-align: -2px;
+  animation: dv-bl 1.1s steps(2) infinite; margin-left: 4px;
+}
+.dv-contact .left .dv-ctc { margin-top: 8px; }
+.dv-contact .right { display: flex; flex-direction: column; }
+.dv-ctc {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--bg); border: 1px solid var(--line-2);
+  border-radius: 6px;
+  transition: border-color .18s, background .18s;
+}
+.dv-ctc:hover { border-color: var(--amber-line); background: rgba(248,200,120,0.03); }
+.dv-ctc .lbl {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  letter-spacing: 0.18em; color: var(--ink-3);
+}
+.dv-ctc .val {
+  font-family: 'Geist Mono', monospace; font-size: 13px;
+  color: var(--ink); margin-top: 2px;
+}
+.dv-ctc .arrow { color: var(--amber); font-family: 'Geist Mono', monospace; font-size: 16px; }
+
+/* ── htop footer ───────────────────────────────────────── */
+.dv-htop-shell {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(12,10,16,0.94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  z-index: 5;
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+}
+.dv-htop-shell.collapsed { transform: translateY(calc(100% - 28px)); }
+.dv-htop-tab {
+  position: absolute; top: -1px; left: 36px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px 7px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-bottom: none; border-radius: 6px 6px 0 0;
+  transform: translateY(-100%);
+  font-family: 'Geist Mono', monospace; font-size: 10.5px;
+  letter-spacing: 0.14em; color: var(--ink-3);
+  cursor: pointer; user-select: none;
+  transition: color 0.15s, background 0.15s;
+  background: none; border-color: var(--line);
+}
+.dv-htop-tab:hover { color: var(--amber); background: var(--bg-2); }
+.dv-htop-tab .d {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amber); box-shadow: 0 0 6px var(--amber);
+  animation: dv-pulse 1.8s ease-in-out infinite;
+}
+.dv-htop-tab .chev { color: var(--ink-3); margin-left: 4px; transition: transform 0.3s; }
+.dv-htop-shell.collapsed .dv-htop-tab .chev { transform: rotate(180deg); }
+.dv-htop {
+  padding: 14px 36px 16px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+  max-height: 45vh; overflow-y: auto;
+}
+.dv-htop .col h4 {
+  font-size: 9.5px; letter-spacing: 0.22em;
+  color: var(--ink-3); margin-bottom: 6px; font-weight: 400;
+}
+.dv-htop .hrow {
+  display: grid;
+  grid-template-columns: 30px 1fr 80px 50px;
+  gap: 10px; align-items: center; padding: 3px 0;
+}
+.dv-htop .pid { color: var(--ink-4); font-size: 10px; }
+.dv-htop .nm  { color: var(--ink); }
+.dv-htop .nm small { color: var(--ink-3); }
+.dv-htop .bar {
+  height: 5px; background: rgba(255,255,255,0.05);
+  border-radius: 2px; overflow: hidden; position: relative;
+}
+.dv-htop .bar i { display: block; height: 100%; background: var(--amber); }
+.dv-htop .bar.green i { background: var(--green); }
+.dv-htop .bar.rose  i { background: var(--rose); }
+.dv-htop .pct { color: var(--amber); font-size: 10.5px; text-align: right; }
+.dv-htop .pct.green { color: var(--green); }
+.dv-htop .pct.rose  { color: var(--rose); }
+.dv-htop-strip {
+  height: 28px; display: flex; align-items: center; gap: 18px;
+  padding: 0 36px;
+  font-family: 'Geist Mono', monospace; font-size: 10.5px;
+  color: var(--ink-3); border-bottom: 1px solid var(--line);
+}
+.dv-htop-strip .s { display: inline-flex; align-items: center; gap: 6px; }
+.dv-htop-strip .s .lbl { color: var(--ink-4); }
+.dv-htop-strip .s .v { color: var(--ink-2); }
+.dv-htop-strip .s .v.amber { color: var(--amber); }
+.dv-htop-strip .s .v.green { color: var(--green); }
+.dv-htop-strip .spacer { flex: 1; }
+.dv-htop-strip .hint { color: var(--ink-4); letter-spacing: 0.14em; }
+
+/* ── responsive ────────────────────────────────────────── */
+@media (max-width: 880px) {
+  .dv-readme { grid-template-columns: 1fr; }
+  .dv-readme aside { position: static; }
+  .dv-stack-grp { grid-template-columns: 1fr; gap: 16px; }
+  .dv-contact { grid-template-columns: 1fr; gap: 32px; padding: 24px; }
+  .dv-htop { grid-template-columns: 1fr; gap: 14px; }
+  .dv-topbar nav { display: none; }
+  .dv-hero h1 { font-size: clamp(36px, 12vw, 56px); }
+  .dv-page { padding: 32px 20px 0; }
+  .dv-topbar { padding: 14px 20px; }
+  .dv-htop-strip { padding: 0 20px; gap: 10px; font-size: 10px; flex-wrap: wrap; height: auto; min-height: 28px; }
+  .dv-htop { padding: 14px 20px 16px; }
+}
+
+/* Project grid collapses later — 2 columns work fine down to ~580px */
+@media (max-width: 640px) {
+  .dv-repo-grid { grid-template-columns: 1fr; }
+  .dv-repo.featured {
+    grid-column: span 1;
+    display: flex; flex-direction: column;
+  }
+  .dv-repo.featured .ftshot {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    min-height: clamp(140px, 35vw, 200px);
+  }
+  .dv-repo.featured .ftbody { padding: 18px 20px; }
+}
